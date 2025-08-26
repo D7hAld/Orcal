@@ -1,0 +1,538 @@
+/* --- المتغيرات الأساسية --- */
+:root {
+    --primary-red: #ff0040;
+    --secondary-red: #ff4d6d;
+    --dark-bg: #0a0a14;
+    --card-bg: rgba(25, 29, 58, 0.5);
+    --text-primary: #f0f0f0;
+    --text-secondary: #a0a0b0;
+    --border-color: rgba(255, 0, 64, 0.2);
+    --glow-color: rgba(255, 0, 64, 0.5);
+    --hacker-green: #00ff41;
+    --discord-blue: #5865F2;
+}
+
+/* --- إعدادات عامة --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- شاشة الترحيب --- */
+.welcome-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(ellipse at bottom, #050508, var(--dark-bg));
+    z-index: 5000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-out, visibility 1s;
+    opacity: 1;
+    visibility: visible;
+}
+
+.welcome-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.matrix-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0.07;
+    background-image: linear-gradient(var(--hacker-green) 1px, transparent 1px), linear-gradient(to right, var(--hacker-green) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: matrix-scroll 20s linear infinite;
+}
+
+@keyframes matrix-scroll {
+    from { background-position: 0 0; }
+    to { background-position: 0 -400px; }
+}
+
+.welcome-content {
+    text-align: center;
+    z-index: 2;
+    animation: fadeInWelcome 1.5s ease-out;
+}
+
+@keyframes fadeInWelcome {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.terminal-window {
+    width: 320px;
+    background: #1e1e1e;
+    border-radius: 10px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+    margin: 0 auto 3rem auto;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.terminal-header { background: #333; padding: 8px; display: flex; align-items: center; gap: 6px; }
+.buttons span { width: 12px; height: 12px; border-radius: 50%; }
+.buttons .red { background: #ff5f56; }
+.buttons .yellow { background: #ffbd2e; }
+.buttons .green { background: #27c93f; }
+.terminal-header .title { color: #ccc; font-family: 'Fira Code', monospace; margin: 0 auto; }
+
+.terminal-body {
+    padding: 16px;
+    font-family: 'Fira Code', monospace;
+    color: var(--hacker-green);
+    text-align: right;
+    min-height: 50px;
+}
+.prompt { color: var(--primary-red); }
+.cursor-blink { animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.brand-info h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-shadow: 0 0 20px var(--glow-color);
+    background: linear-gradient(45deg, var(--primary-red), var(--secondary-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+.brand-info p { 
+    font-size: 1.2rem; 
+    color: var(--text-secondary); 
+    margin-bottom: 3rem;
+}
+
+.welcome-actions { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 1.5rem;
+    width: 280px; 
+    margin: 0 auto; 
+}
+
+.action-btn {
+    background: transparent;
+    border: 2px solid var(--primary-red);
+    color: var(--primary-red);
+    padding: 1rem;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+}
+.action-btn.discord { border-color: var(--discord-blue); color: var(--discord-blue); }
+.action-btn:hover { background: var(--primary-red); color: white; box-shadow: 0 0 20px var(--glow-color); transform: translateY(-3px); }
+.action-btn.discord:hover { background: var(--discord-blue); }
+
+/* --- الهيدر والمحتوى الرئيسي --- */
+.header, .main-content { display: none; }
+.header.visible, .main-content.visible { display: block; }
+
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; }
+.logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.logo-icon { font-size: 1.5rem; color: var(--primary-red); }
+.logo-text { font-size: 1.5rem; font-weight: 900; }
+.nav-menu { list-style: none; display: flex; gap: 2rem; }
+.nav-link { 
+    color: var(--text-primary); 
+    text-decoration: none; 
+    font-weight: 500; 
+    transition: color 0.3s; 
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.nav-link:hover { color: var(--primary-red); }
+.discord-link { color: var(--discord-blue) !important; }
+.discord-link:hover { color: var(--primary-red) !important; }
+.logout-btn { background: var(--primary-red); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer; }
+
+/* --- الأقسام والبطاقات --- */
+.section { 
+    padding: 6rem 0; 
+    animation: fadeInSection 0.8s ease-out;
+    display: none;
+}
+.section.active { display: block; }
+@keyframes fadeInSection { from { opacity: 0; } to { opacity: 1; } }
+.section-title { 
+    text-align: center; 
+    font-size: 2.5rem; 
+    margin-bottom: 4rem;
+    background: linear-gradient(45deg, var(--primary-red), var(--secondary-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero { text-align: center; }
+
+/* الأساسيات والشروحات */
+.basics-section, .important-videos-section {
+    margin: 5rem 0;
+}
+
+.hero-features, .courses-grid, .video-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+    gap: 2.5rem;
+}
+
+.feature, .course-card, .video-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 2.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.feature:hover, .course-card:hover, .video-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border-color: var(--primary-red);
+}
+.feature i, .course-card i, .video-card i { 
+    font-size: 3rem; 
+    color: var(--primary-red); 
+    margin-bottom: 1.5rem;
+}
+.feature h3, .course-card h3, .video-card h3 { 
+    font-size: 1.4rem; 
+    margin-bottom: 1rem; 
+    color: var(--primary-red);
+}
+
+.course-card p, .video-card p { 
+    color: var(--text-secondary); 
+    margin-bottom: 1rem;
+}
+
+.course-details {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    text-align: right;
+    border-right: 3px solid var(--primary-red);
+}
+
+.course-details h4 {
+    color: var(--primary-red);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.course-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.course-details li {
+    padding: 0.5rem 0;
+    position: relative;
+    padding-right: 1.5rem;
+}
+
+.course-details li::before {
+    content: "▶";
+    position: absolute;
+    right: 0;
+    color: var(--primary-red);
+}
+
+/* --- فيديو الشرح --- */
+.video-card .play-btn {
+    background: var(--primary-red);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    margin-top: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.video-card .play-btn:hover {
+    background: var(--secondary-red);
+    transform: translateY(-2px);
+}
+
+.video-modal-content {
+    background: var(--dark-bg);
+    width: 90%;
+    max-width: 900px;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 40px var(--glow-color);
+    position: relative;
+    animation: slideIn 0.5s ease-out;
+    overflow: hidden;
+}
+
+.video-container {
+    width: 100%;
+    height: 500px;
+    position: relative;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.video-info {
+    padding: 2rem;
+    text-align: right;
+}
+
+.video-info h3 {
+    color: var(--primary-red);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.video-info p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* --- تبويبات الإدارة --- */
+.admin-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+.tab-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: var(--primary-red);
+    border-color: var(--primary-red);
+}
+
+/* --- لوحة الإدارة --- */
+#adminPanel {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+.admin-form { margin-bottom: 3rem; }
+.admin-form h3 { margin-bottom: 1.5rem; color: var(--primary-red); }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-primary); }
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: var(--dark-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--primary-red);
+}
+.admin-courses-list { display: grid; gap: 1.5rem; }
+.admin-course-item {
+    background: var(--dark-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+}
+.admin-course-item .actions { display: flex; gap: 0.5rem; }
+.actions button { 
+    padding: 0.5rem 1rem; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.actions .edit-btn { background: #3498db; color: white; }
+.actions .delete-btn { background: #e74c3c; color: white; }
+.actions button:hover { transform: translateY(-2px); }
+
+/* --- نافذة تأكيد الحساب --- */
+.verification-content {
+    background: var(--dark-bg);
+    width: 90%; 
+    max-width: 450px;
+    padding: 3rem;
+    border-radius: 20px;
+    border: 2px solid var(--primary-red);
+    box-shadow: 0 0 50px var(--glow-color);
+    text-align: center;
+    animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.verification-icon {
+    font-size: 4rem;
+    color: var(--primary-red);
+    margin-bottom: 2rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.verification-content h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--primary-red);
+}
+
+.verification-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.verify-btn {
+    background: linear-gradient(45deg, var(--primary-red), var(--secondary-red));
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.verify-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 0, 64, 0.4);
+}
+
+/* --- نوافذ منبثقة --- */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+    display: none; justify-content: center; align-items: center; z-index: 6000;
+}
+.modal.show { display: flex; }
+.modal-content {
+    background: var(--dark-bg);
+    width: 90%; max-width: 400px;
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 40px var(--glow-color);
+    position: relative;
+    animation: slideIn 0.5s ease-out;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+
+.close-icon { position: absolute; top: 1rem; left: 1rem; cursor: pointer; font-size: 1.5rem; color: var(--text-secondary); }
+.close-icon:hover { color: var(--primary-red); }
+
+.auth-form h3 { text-align: center; margin-bottom: 2rem; color: var(--primary-red); }
+.input-group { position: relative; margin-bottom: 1.5rem; }
+.input-group i { position: absolute; top: 50%; right: 1rem; transform: translateY(-50%); color: var(--text-secondary); }
+.input-group input {
+    width: 100%;
+    padding: 1rem 2.5rem 1rem 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.3s;
+}
+.input-group input:focus { border-color: var(--primary-red); }
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(45deg, var(--primary-red), var(--secondary-red));
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 0, 64, 0.3); }
+.form-switch { text-align: center; margin-top: 1rem; color: var(--text-secondary); }
+.form-switch a { color: var(--primary-red); text-decoration: none; cursor: pointer; }
+.error-message { color: var(--primary-red); text-align: center; margin-top: 1rem; }
+
+/* --- تحسينات responsive --- */
+@media (max-width: 768px) {
+    .hero-features, .courses-grid, .video-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .terminal-window {
+        width: 280px;
+    }
+    
+    .brand-info h1 {
+        font-size: 2.5rem;
+    }
+    
+    .welcome-actions {
+        width: 250px;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .video-container {
+        height: 250px;
+    }
+
+    .admin-tabs {
+        flex-direction: column;
+        align-items: center;
+    }
+}

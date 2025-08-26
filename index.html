@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orcal Kali - منصة الأمن السيبراني المتقدمة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="matrix-bg"></div>
+        <div class="welcome-content">
+            <div class="logo-animation">
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <div class="buttons"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                        <div class="title">root@orcal-kali:~</div>
+                    </div>
+                    <div class="terminal-body">
+                        <span class="prompt">$ </span><span id="typing-command"></span><span class="cursor-blink">█</span>
+                    </div>
+                </div>
+            </div>
+            <div class="brand-info">
+                <h1>Orcal Kali</h1>
+                <p>بوابتك الأولى لإحتراف الأمن السيبراني</p>
+            </div>
+            <div class="welcome-actions">
+                <button class="action-btn login" onclick="showAuthModal('login')"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+                <button class="action-btn register" onclick="showAuthModal('register')"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+                <a href="https://discord.gg/7mQB9ERzwF" target="_blank" class="action-btn discord"><i class="fab fa-discord"></i> انضم للديسكورد</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <nav class="navbar container">
+            <div class="logo" onclick="showSection('home')">
+                <div class="logo-icon"><i class="fas fa-terminal"></i></div>
+                <span class="logo-text">Orcal Kali</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" onclick="showSection('home')">الرئيسية</a></li>
+                <li><a class="nav-link" onclick="showSection('courses')">الكورسات</a></li>
+                <li><a href="https://discord.gg/7mQB9ERzwF" target="_blank" class="nav-link discord-link"><i class="fab fa-discord"></i> ديسكورد</a></li>
+                <li id="adminNav" style="display: none;"><a class="nav-link" onclick="showSection('admin')">الإدارة</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="logout-btn" onclick="logout()" id="logoutButton"><i class="fas fa-sign-out-alt"></i> خروج</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content container" id="mainContent">
+        <!-- الرئيسية -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>مرحباً بك في منصة Orcal Kali</h1>
+                <p>تعلم الأمن السيبراني واختبار الاختراق من الصفر حتى الاحتراف الكامل</p>
+                
+                <!-- الأساسيات -->
+                <div class="basics-section">
+                    <h2 class="section-title">الأساسيات</h2>
+                    <div class="hero-features">
+                        <div class="feature"><i class="fas fa-code"></i><h3>Ethical Hacking</h3><p>احترف الاختراق الأخلاقي مع أدوات وتقنيات حديثة.</p></div>
+                        <div class="feature"><i class="fas fa-user-secret"></i><h3>Dark Web</h3><p>استكشف عالم الويب المظلم بأمان.</p></div>
+                        <div class="feature"><i class="fas fa-bug"></i><h3>Bug Bounty</h3><p>تعلم صيد الثغرات والحصول على المكافآت.</p></div>
+                    </div>
+                </div>
+
+                <!-- الشروحات المهمة -->
+                <div class="important-videos-section">
+                    <h2 class="section-title">شروحات مهمة</h2>
+                    <div id="videoTutorials" class="video-grid"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- الكورسات -->
+        <section id="courses" class="section">
+            <h2 class="section-title">الكورسات المتاحة</h2>
+            <div id="coursesDetailContainer" class="courses-grid"></div>
+        </section>
+
+        <!-- الإدارة -->
+        <section id="admin" class="section">
+            <h2 class="section-title">لوحة تحكم الإدارة</h2>
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showAdminTab('courses')">إدارة الكورسات</button>
+                <button class="tab-btn" onclick="showAdminTab('videos')">إدارة الفيديوهات</button>
+            </div>
+            <div id="adminPanel"></div>
+        </section>
+    </main>
+
+    <!-- Video Modal -->
+    <div class="modal video-modal" id="videoModal">
+        <div class="modal-bg" onclick="closeVideoModal()"></div>
+        <div class="video-modal-content">
+            <span class="close-icon" onclick="closeVideoModal()">&times;</span>
+            <div class="video-container">
+                <iframe id="videoFrame" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <h3 id="videoTitle"></h3>
+                <p id="videoDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Verification Modal -->
+    <div class="modal" id="verificationModal">
+        <div class="modal-bg"></div>
+        <div class="verification-content">
+            <div class="verification-icon">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <h3>تأكيد الحساب</h3>
+            <p>تم إنشاء حسابك بنجاح! اضغط على الزر أدناه لتفعيل حسابك والبدء في التعلم.</p>
+            <button class="verify-btn" onclick="activateAccount()">تفعيل الحساب</button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-bg" onclick="closeAuthModal()"></div>
+        <div class="modal-content">
+            <span class="close-icon" onclick="closeAuthModal()">&times;</span>
+            <div id="authFormsContainer">
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <h3>تسجيل الدخول</h3>
+                    <div class="input-group"><i class="fas fa-user"></i><input type="text" id="loginUsername" placeholder="اسم المستخدم" required></div>
+                    <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="loginPassword" placeholder="كلمة المرور" required></div>
+                    <button type="submit" class="submit-btn">دخول</button>
+                    <p class="form-switch">ليس لديك حساب؟ <a href="#" onclick="switchAuthForm('register')">أنشئ حساباً</a></p>
+                </form>
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form" style="display: none;">
+                    <h3>إنشاء حساب جديد</h3>
+                    <div class="input-group"><i class="fas fa-user"></i><input type="text" id="registerUsername" placeholder="اسم المستخدم" required></div>
+                    <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="registerEmail" placeholder="البريد الإلكتروني" required></div>
+                    <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="registerPassword" placeholder="كلمة المرور" required></div>
+                    <button type="submit" class="submit-btn">إنشاء حساب</button>
+                    <p class="form-switch">لديك حساب بالفعل؟ <a href="#" onclick="switchAuthForm('login')">تسجيل الدخول</a></p>
+                </form>
+            </div>
+            <div id="authError" class="error-message"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
